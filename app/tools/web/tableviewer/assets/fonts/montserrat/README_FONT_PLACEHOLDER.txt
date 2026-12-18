@@ -1,0 +1,1 @@
+Montserrat wird ab Version 1.10.3 ausschließlich verwendet, wenn die Schriftfamilie bereits unter Windows installiert und für Qt verfügbar ist. Keine Schriftdateien hier ablegen; die Anwendung lädt keine Schriftdateien aus diesem Ordner oder aus dem Internet. Andernfalls bleibt Segoe UI mit dem bisherigen Fallback aktiv.

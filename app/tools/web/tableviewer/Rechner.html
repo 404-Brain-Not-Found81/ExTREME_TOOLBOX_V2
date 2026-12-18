@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TABLEVIEWER</title>
+  <link rel="icon" type="image/webp" href="assets/icons/logo.webp">
+  <link rel="stylesheet" href="css/tableviewer.css">
+</head>
+<body>
+  <header>
+    <div class="header-left">
+      <div class="logo-area">
+        <img src="assets/icons/logo.webp" alt="ExTREME_TOOLBOX Symbol" class="logo-symbol">
+        <span id="projectHeaderLabel">TABLEVIEWER</span>
+      </div>
+    </div>
+    <div class="header-buttons">
+      <label for="fileInput" class="button-like file-label">
+        <span class="icon" data-i="upload"></span>
+        <span>Datei wählen</span>
+      </label>
+      <input id="fileInput" type="file" accept=".csv,.txt,text/csv,text/plain">
+      <button type="button" id="searchBtn"><span class="icon" data-i="search"></span> Suchen</button>
+      <button type="button" id="gotoBtn"><span class="icon" data-i="next"></span> Gehe</button>
+    </div>
+  </header>
+
+  <div class="page-info-container">
+    <div>Projekt: TABLEVIEWER</div>
+    <div>Funktion: CSV/TXT laden, Tabellen anzeigen, Spalten steuern, Seiten navigieren und Datensätze suchen</div>
+  </div>
+
+  <section class="meta-bar" aria-label="Dateiinformationen">
+    <span class="pill" id="meta-name"><strong>Datei:</strong> keine</span>
+    <span class="pill" id="meta-delim"><strong>Trennzeichen:</strong> -</span>
+    <span class="pill" id="meta-rows"><strong>Zeilen:</strong> 0</span>
+    <span class="pill" id="meta-cols"><strong>Spalten:</strong> 0</span>
+    <span class="pill" id="meta-records"><strong>Datensätze:</strong> 0</span>
+    <span class="pill" id="meta-pages"><strong>Seiten:</strong> 0</span>
+  </section>
+
+  <section class="tool-panel" aria-label="Tabellensteuerung">
+    <div class="tool-panel-row">
+      <div class="search-area">
+        <label for="searchInput">Suche</label>
+        <input id="searchInput" class="input" type="text" placeholder="Suche in Tabelle...">
+      </div>
+      <div class="control-area">
+        <label for="perPage">Pro Seite</label>
+        <select id="perPage" class="input">
+          <option value="25">25</option>
+          <option value="50">50</option>
+          <option value="100" selected>100</option>
+          <option value="250">250</option>
+          <option value="500">500</option>
+        </select>
+      </div>
+      <div class="control-area">
+        <label for="gotoPage">Seite</label>
+        <input id="gotoPage" class="input" type="number" min="1" placeholder="zu Seite...">
+      </div>
+      <div class="page-pill"><strong>Seite</strong> <span id="pageIndicator">0 / 0</span></div>
+    </div>
+    <details class="columns-panel" open>
+      <summary>Spalten ein-/ausblenden</summary>
+      <div class="columns-list" id="columnsList"></div>
+    </details>
+  </section>
+
+  <main>
+    <div class="table-shell">
+      <table id="dataTable">
+        <thead id="thead"></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-left">
+      <button type="button" id="firstBtn"><span class="icon" data-i="first"></span> ERSTE SEITE</button>
+      <button type="button" id="nextBtn"><span class="icon" data-i="next"></span> NÄCHSTE SEITE</button>
+      <button type="button" id="prevBtn"><span class="icon" data-i="prev"></span> VORHERIGE SEITE</button>
+      <button type="button" id="lastBtn"><span class="icon" data-i="last"></span> LETZTE SEITE</button>
+      <button type="button" id="randBtn"><span class="icon" data-i="random"></span> ZUFÄLLIGE SEITE</button>
+    </div>
+    <div class="footer-right">
+      <button type="button" id="toTop"><span class="icon" data-i="top"></span> Seitenanfang</button>
+      <button type="button" id="toBottom"><span class="icon" data-i="bottom"></span> Seitenende</button>
+    </div>
+  </footer>
+
+  <div class="popup" id="popup">
+    <div class="popup-head">
+      <div id="popupTitle">Treffer</div>
+      <button type="button" id="popupClose">Schließen</button>
+    </div>
+    <pre class="popup-body" id="popupBody"></pre>
+    <div class="popup-actions" id="popupActions"></div>
+  </div>
+
+  <script defer src="js/state.js"></script>
+  <script defer src="js/functions/el.js"></script>
+  <script defer src="js/functions/normalizeNewlines.js"></script>
+  <script defer src="js/functions/splitCSV.js"></script>
+  <script defer src="js/functions/detectDelimiterAndSplit.js"></script>
+  <script defer src="js/functions/parseContent.js"></script>
+  <script defer src="js/functions/renderColumnsPanel.js"></script>
+  <script defer src="js/functions/renderHeader.js"></script>
+  <script defer src="js/functions/renderBody.js"></script>
+  <script defer src="js/functions/renderTable.js"></script>
+  <script defer src="js/functions/updateMeta.js"></script>
+  <script defer src="js/functions/goPage.js"></script>
+  <script defer src="js/functions/randomPage.js"></script>
+  <script defer src="js/functions/popup.js"></script>
+  <script defer src="js/functions/buildPopupForRow.js"></script>
+  <script defer src="js/functions/buildPopupNoResult.js"></script>
+  <script defer src="js/functions/searchAndShow.js"></script>
+  <script defer src="js/functions/loadSelectedFile.js"></script>
+  <script defer src="js/buttons/bindTableButtons.js"></script>
+  <script defer src="js/init.js"></script>
+</body>
+</html>

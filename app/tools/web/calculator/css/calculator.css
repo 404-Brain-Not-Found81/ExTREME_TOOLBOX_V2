@@ -1,0 +1,354 @@
+* {
+  border-radius: 0 !important;
+  transition: none !important;
+  animation: none !important;
+  scroll-behavior: auto !important;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background-color: #0a0a0a;
+  color: #e0e0e0;
+  font-family: 'Montserrat', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+button {
+  background: linear-gradient(to bottom, #f0f0f0, #808080);
+  color: #000;
+  border: 2px solid #505050;
+  padding: 8px 15px;
+  margin: 0 5px;
+  font-weight: bold;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 2px 2px 5px #000;
+}
+
+button:hover {
+  background: linear-gradient(to bottom, #ffffff, #a0a0a0);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+header {
+  background: #111;
+  border-bottom: 3px solid #c0c0c0;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  gap: 20px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.logo-area {
+  font-size: 1.5em;
+  font-weight: 900;
+  color: #c0c0c0;
+  letter-spacing: 2px;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-symbol {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  image-rendering: auto;
+}
+
+.version-badge {
+  border: 1px solid #d43737;
+  color: #d43737;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  background: #111;
+}
+
+.header-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.header-buttons button,
+.calc-toolbar button,
+.step-actions button,
+.copyOutBtn {
+  background: linear-gradient(to bottom, #1f1f1f, #0b0b0b);
+  color: #d6d6d6;
+  border: 1px solid #5e5e5e;
+  box-shadow: inset 0 1px 0 #343434, 0 3px 8px rgba(0, 0, 0, 0.55);
+  letter-spacing: 0.4px;
+  text-shadow: 0 1px 0 #000;
+}
+
+.header-buttons button:hover,
+.calc-toolbar button:hover,
+.step-actions button:hover,
+.copyOutBtn:hover {
+  background: linear-gradient(to bottom, #2a2a2a, #111111);
+  color: #f0f0f0;
+  border-color: #7a7a7a;
+}
+
+.page-info-container {
+  background: #1a1a1a;
+  border-bottom: 1px solid #444;
+  padding: 10px 20px;
+  display: block;
+  color: #b0b0b0;
+  font-family: 'Montserrat', system-ui, sans-serif;
+  font-size: 11px;
+  overflow: hidden;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.calc-shell {
+  flex: 1;
+  overflow: auto;
+  min-height: 0;
+  padding: 18px 20px 82px;
+}
+
+.calc-panel,
+.step {
+  background: #111;
+  border: 2px solid #c0c0c0;
+  color: #e0e0e0;
+  box-shadow: 5px 5px 15px #000;
+}
+
+.calc-panel {
+  margin: 0 0 14px;
+}
+
+.calc-panel-header,
+.stepHeader {
+  background: #1a1a1a;
+  border-bottom: 1px solid #555;
+  color: #c0c0c0;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 12px 14px;
+}
+
+.calc-panel-body,
+.stepBody {
+  padding: 14px;
+}
+
+.calc-note p {
+  margin: 5px 0;
+  color: #b0b0b0;
+  font-size: 12px;
+}
+
+.pill,
+.countBox {
+  border: 1px solid #555;
+  background: #222;
+  color: #d43737;
+  padding: 4px 7px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  display: inline-block;
+}
+
+.calc-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.calc-toolbar button {
+  margin: 0;
+}
+
+.muted {
+  color: #b0b0b0;
+  font-size: 12px;
+}
+
+.step {
+  margin: 14px 0;
+}
+
+.stepHeader {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stepHeader .right,
+.step-actions,
+.smallActions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.step-actions button,
+.copyOutBtn {
+  margin: 0;
+  padding: 7px 12px;
+  font-size: 12px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 170px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+label {
+  display: block;
+  font-size: 11px;
+  color: #c0c0c0;
+  margin: 0 0 7px;
+  user-select: none;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+textarea,
+select {
+  width: 100%;
+  border: 1px solid #777;
+  padding: 10px;
+  font-size: 13px;
+  background: #333;
+  color: #ffffff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+textarea {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  resize: vertical;
+  min-height: 96px;
+}
+
+textarea[readonly] {
+  background: #252525;
+  color: #e7e7e7;
+}
+
+.result {
+  margin-top: 14px;
+  border-top: 1px solid #555;
+  padding-top: 14px;
+}
+
+.statusLine {
+  margin-top: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.statusLine.ok { color: #38c172; }
+.statusLine.err { color: #ff5c7a; }
+
+footer {
+  background: #111;
+  border-top: 3px solid #c0c0c0;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  position: sticky;
+  bottom: 0;
+  z-index: 100;
+  gap: 20px;
+}
+
+.footer-left,
+.footer-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 900px) {
+  header,
+  .stepHeader,
+  footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .header-buttons,
+  .stepHeader .right {
+    justify-content: flex-start;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ExTREME_TOOLBOX visual integration, original functional layout retained. */
+:root {color-scheme:dark; --bg:#080606; --orange:#f07878; --orange-light:#ffb1b1; --panel:#171111; --line:#553030; --metal:linear-gradient(180deg,#352b2b,#211717 48%,#100909 49%,#2a0101); --button-metal:var(--metal);}
+html,body,body.embedded {background:#080606; color:#e5e0e0; font-family:"Segoe UI",system-ui,sans-serif; cursor:default;}
+body {background:linear-gradient(135deg,#080606,#2a0101);}
+button, .button, .button-like, body.embedded button, body.embedded button.primary {border-radius:0!important; background:linear-gradient(180deg,#493434 0%,#2d2020 46%,#120909 49%,#2a0101 100%)!important; color:#f1e7e7!important; border:1px solid #754343!important; cursor:default!important; transition:filter .16s,border-color .16s,box-shadow .16s,transform .12s!important; text-shadow:0 1px #000; max-width:100%; white-space:normal;}
+button:not(:disabled):hover,.button-like:hover,body.embedded button:not(:disabled):hover {filter:brightness(1.25);border-color:#ed7777!important;box-shadow:inset 0 1px #d68a8a66,0 0 8px #8f282844;}
+button:not(:disabled):active,.button-like:active {transform:translateY(1px) scale(.98);}
+button:disabled {opacity:.45;}
+button:focus-visible, input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible {outline:2px solid #ee8888;outline-offset:2px;}
+input,textarea,select,dialog {border-radius:0!important;}
+header,footer,.topbar,.top,.panel-head,.calc-panel-header,.stepHeader,.meta-bar,.tool-panel,.page-info-container {border-color:#553030!important;}
+header,footer,.topbar,.top,.panel-head,.calc-panel-header,.stepHeader {background:linear-gradient(180deg,#302525,#171111 48%,#110909 49%,#2a0101)!important;}
+@media(prefers-reduced-motion:reduce){button,.button,.button-like{transition:none!important;}}
+
+header {position:static; flex-wrap:wrap; gap:8px; padding:8px 12px;} .header-left {flex-wrap:wrap; min-width:0;} .logo-area,.version-badge{white-space:normal;overflow-wrap:anywhere;} footer{position:static; padding:7px 12px;gap:7px;} .header-buttons{justify-content:flex-start;} .calc-panel,.step,.table-shell{border-color:#754343;} .grid>*{min-width:0;} .page-info-container{padding:6px 12px;}
+@media(max-width:900px){.calc-shell{padding:10px 12px;} .grid{grid-template-columns:minmax(0,1fr);} }
+@media(max-height:500px){html,body{height:auto;min-height:100vh;overflow:auto;}main,.calc-shell{overflow:visible;flex:none;} }

@@ -1,0 +1,1 @@
+# Keine externen Bibliotheken: Python-Standardbibliothek (Python >= 3.10).

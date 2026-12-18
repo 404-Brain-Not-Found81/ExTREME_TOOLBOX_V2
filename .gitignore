@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+database/*
+!database/.gitkeep
+
+# Local user-supplied media binaries (not distributed)
+external/*
+!external/.gitkeep
+
+# Persisted user prompt catalogue (not shipped)
+data/

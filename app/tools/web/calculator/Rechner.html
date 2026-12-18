@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CALCULATOR</title>
+  <link rel="icon" type="image/webp" href="assets/icons/logo.webp">
+  <link rel="stylesheet" href="css/calculator.css">
+</head>
+<body>
+  <header>
+    <div class="header-left">
+      <div class="logo-area">
+        <img src="assets/icons/logo.webp" alt="ExTREME_TOOLBOX Symbol" class="logo-symbol">
+        <span id="projectHeaderLabel">CALCULATOR</span>
+      </div>
+      <div class="version-badge" id="versionBadge">ExTREME_TOOLBOX</div>
+    </div>
+    <div class="header-buttons">
+      <button type="button" id="addStepBtn">➕ Schritt hinzufügen</button>
+      <button type="button" id="recalcBtn">⟳ Alles neu berechnen</button>
+      <button type="button" id="clearBtn">🧹 Alles leeren</button>
+    </div>
+  </header>
+
+  <div class="page-info-container">
+    <div>Projekt: CALCULATOR</div>
+    <div>Funktion: lange Dezimal-Strings korrekt rechnen, Schrittkette von oben nach unten</div>
+  </div>
+
+  <main>
+    <section class="calc-shell" aria-label="CALCULATOR Rechner">
+      <div class="calc-panel calc-note">
+        <div class="calc-panel-header">RECHNER</div>
+        <div class="calc-panel-body">
+          <p>
+            Eingaben werden als Dezimal-String gelesen. Leerzeichen und Zeilenumbrüche werden ignoriert. Ausgabe zeigt immer den vollständigen String.
+          </p>
+          <p>
+            Operatoren: <span class="pill">+</span> <span class="pill">−</span> <span class="pill">×</span> <span class="pill">÷</span>
+            &nbsp;•&nbsp; Division liefert <span class="pill">Ganzzahl-Quotient</span> und <span class="pill">Rest</span>.
+          </p>
+          <div class="calc-toolbar" aria-hidden="true">
+            <span class="muted">Die Kette rechnet von oben nach unten: Ergebnis Schritt n → Zwischenwert für Schritt n+1.</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="steps"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-left">
+      <span class="muted">CALCULATOR • Rechner.html • Design nach ExTREME_TOOLBOX</span>
+    </div>
+    <div class="footer-right">
+      <span class="countBox" id="stepCount">Schritte: 0</span>
+    </div>
+  </footer>
+
+  <script defer src="js/state.js"></script>
+  <script defer src="js/functions/normalizeDecString.js"></script>
+  <script defer src="js/functions/isValidDecString.js"></script>
+  <script defer src="js/functions/parseBigIntStrict.js"></script>
+  <script defer src="js/functions/bigIntToString.js"></script>
+  <script defer src="js/functions/formatDivisionResult.js"></script>
+  <script defer src="js/functions/compute.js"></script>
+  <script defer src="js/functions/setStatus.js"></script>
+  <script defer src="js/functions/updateStepCount.js"></script>
+  <script defer src="js/functions/relabelSteps.js"></script>
+  <script defer src="js/functions/createStep.js"></script>
+  <script defer src="js/functions/recalcAll.js"></script>
+  <script defer src="js/buttons/btnAddStep.js"></script>
+  <script defer src="js/buttons/btnRecalc.js"></script>
+  <script defer src="js/buttons/btnClear.js"></script>
+  <script defer src="js/init.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+﻿Folgende Termine sind in meinem Terminkalender entsprechend einzutragen, die Regeln sind wie folgt:
++ Titel ist immer: Emoji + Terminname
++ Die Termindauer ist in Minuten angegeben und beträgt ohne Änderung 5 Minuten.
++ Wurde keine Erinnerung hinzugefügt, dann ist automatisch immer eine Erinnerung 30 Minuten vor dem Termin eine Erinnerung strickt hinzuzufügen.
+
+===== Termin 001 =====
+Titel: 📆 Google One Abo kündigen
+Datum: 30.12.2026
+Uhrzeit: 08:00
+Termindauer: 5 Minuten
+Erinnerung 1: 30 Minuten vorher
+Erinnerung 2: 1 Tag vorher
+Beschreibung:
+-
+===== Ende Termin =====

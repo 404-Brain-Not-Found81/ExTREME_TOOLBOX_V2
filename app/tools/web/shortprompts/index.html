@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="SHORT_PROMPTS – das durchsuchbare Verzeichnis für Kurzprompts.">
+  <title>SHORT_PROMPTS · Kurzprompt-Verzeichnis</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <svg class="symbol-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6M13 18h7"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="m6 9 6-6 6 6M6 15l6 6 6-6"/></symbol>
+    <symbol id="i-collapse" viewBox="0 0 24 24"><path d="m6 3 6 6 6-6M6 21l6-6 6 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V4H4v12h4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 22 20H2L12 3ZM12 9v4m0 3v1"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M4 3h13l3 3v15H4zM8 3v6h8V3M8 21v-8h8v8"/></symbol>
+  </svg>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="brand"><div class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-terminal"/></svg></div><div><div class="brand-name">SHORT<span>_</span>PROMPTS</div><div class="brand-sub">PROMPT LIBRARY</div></div></div>
+      <div class="edition"><span class="edition-dot" aria-hidden="true"></span> VERZEICHNIS <span class="edition-version">/ V1.2</span></div>
+    </div>
+  </header>
+  <main class="shell main">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> DIE KURZPROMPT-BIBLIOTHEK</p>
+        <h1 id="page-title">Kurze Prompts.<br><span>Klare Befehle.</span></h1>
+        <p class="intro">Entdecke Kurzprompts nach Themengebiet, finde den passenden Befehl und kopiere ihn direkt in deinen Workflow.</p>
+      </div>
+      <div class="hero-stats" aria-label="Umfang des Verzeichnisses">
+        <div class="stat"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg><div><span class="stat-label">KURZPROMPTS</span><strong id="total-prompts">–</strong></div><span class="stat-mark" aria-hidden="true">01</span></div>
+        <div class="stat"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg><div><span class="stat-label">KATEGORIEN</span><strong id="total-categories">–</strong></div><span class="stat-mark" aria-hidden="true">02</span></div>
+      </div>
+    </section>
+    <section class="directory" aria-labelledby="directory-title">
+      <div class="section-heading"><div><p class="eyebrow"><span></span> EXPLORER / 01</p><h2 id="directory-title">Prompt-Verzeichnis</h2></div><p class="section-note">Durchsuchen. Verwalten. Kopieren.</p></div>
+      <div class="toolbar">
+        <div class="search-area" role="search">
+          <label for="search">Prompt, Beschreibung oder Kategorie suchen</label>
+          <div class="search-line"><div class="search-field"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="search" type="search" placeholder="Suchbegriff …" autocomplete="off" disabled spellcheck="false" aria-describedby="result-count"></div><button id="reset" type="button" disabled class="button"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span>Leeren</span></button></div>
+        </div>
+        <div class="actions"><button id="add-prompt" type="button" class="button button-primary" disabled><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Prompt hinzufügen</span></button><button id="expand" type="button" disabled class="button button-primary"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg><span>Alle öffnen</span></button><button id="collapse" type="button" disabled class="button"><svg class="icon" aria-hidden="true"><use href="#i-collapse"/></svg><span>Alle schließen</span></button></div>
+      </div>
+      <div class="workspace">
+        <div class="directory-results">
+          <div class="results-header"><div class="results-label"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg> THEMENGEBIETE</div><p id="result-count" role="status" aria-live="polite" aria-atomic="true">Verzeichnis wird geladen …</p></div>
+          <div id="categories" class="categories"></div>
+          <div id="empty" class="empty" hidden><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><h3>Keine Kurzprompts gefunden</h3><p>Versuche einen anderen Suchbegriff oder leere das Suchfeld.</p></div>
+          <noscript><p class="empty">Dieses Verzeichnis benötigt aktiviertes JavaScript.</p></noscript>
+        </div>
+        <aside class="generator-panel" aria-labelledby="generator-title">
+          <div class="generator-heading">
+            <p class="eyebrow"><span></span> WORKSPACE / 02</p>
+            <h2 id="generator-title"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg> Promptgenerator</h2>
+          </div>
+          <div class="generator-body">
+            <label class="generator-label" for="generator-text">Dein vollständiger Prompt</label>
+            <p id="generator-help">Kurzprompts einfügen, kombinieren und mit eigenen Anweisungen ergänzen.</p>
+            <textarea id="generator-text" rows="10" aria-label="Promptgenerator" aria-describedby="generator-help" autocomplete="off" placeholder="Kopierte Prompts hier einfügen …"></textarea>
+            <button id="generator-copy" type="button" class="button button-primary generator-copy" disabled><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>KOPIEREN</span></button>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer class="shell footer"><span>SHORT_PROMPTS <span class="footer-accent">/</span> Version 1.2.0</span><span>Lokales Verzeichnis · Ohne externe Abhängigkeiten</span></footer>
+  <dialog id="add-dialog" class="manage-dialog" aria-labelledby="add-title">
+    <form id="add-form">
+      <p class="eyebrow"><span></span> VERZEICHNIS / NEU</p>
+      <h2 id="add-title">Prompt hinzufügen</h2>
+      <label for="category-select">Kategorie</label>
+      <select id="category-select" required></select>
+      <div id="new-category-field" hidden><label for="new-category">Neue Kategorie</label><input id="new-category" maxlength="200" placeholder="Kategoriename" disabled></div>
+      <label for="new-prompt">Kurzprompt</label>
+      <input id="new-prompt" required maxlength="300" placeholder="/meinprompt" autocomplete="off" spellcheck="false">
+      <label for="new-description">Beschreibung</label>
+      <textarea id="new-description" required maxlength="10000" rows="4" placeholder="Was macht dieser Kurzprompt?"></textarea>
+      <p class="form-error" id="add-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button class="button" type="button" id="add-cancel"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span>Abbrechen</span></button><button class="button button-primary" type="submit" id="add-save"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg><span>Speichern</span></button></div>
+    </form>
+  </dialog>
+  <dialog id="delete-dialog" class="manage-dialog" aria-labelledby="delete-title" aria-describedby="delete-message">
+    <form id="delete-form">
+      <p class="eyebrow"><span></span> VERZEICHNIS / LÖSCHEN</p>
+      <h2 id="delete-title">Endgültig löschen?</h2>
+      <p id="delete-message"></p>
+      <p class="form-error" id="delete-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button class="button" type="button" id="delete-cancel" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span>Abbrechen</span></button><button class="button button-danger" type="submit" id="delete-confirm"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg><span>Endgültig löschen</span></button></div>
+    </form>
+  </dialog>
+  <div id="feedback" class="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
