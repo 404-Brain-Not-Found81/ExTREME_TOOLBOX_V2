@@ -1,39 +1,40 @@
 # ExTREME_TOOLBOX
 
-![ExTREME_TOOLBOX](logos/Logo_3.webp)
-
-**Version 1.17.0 · BETA_VERSION (Prüfstand eingeschränkt)** | Python · native Qt 6 (PySide6) · Windows 10/11
+<p align="center"><img src="logos/Logo_1.webp" alt="ExTREME_TOOLBOX" width="640"></p>
 
 ## Inhaltsverzeichnis
 
-- [Überblick](#überblick)
-- [Aktualisierungsübersicht](#aktualisierungsübersicht)
-- [Installation und Start (Windows)](#installation-und-start-windows)
-- [Oberfläche](#oberfläche)
-- [Externe Medienkomponenten](#externe-medienkomponenten-ffmpeg--libmpv-2)
-- [Werkzeugstatus](#werkzeugstatus)
-- [BILD_KONVERTER/KOMPRESSOR](#bild_konverterkompressor)
-- [BOOKMARK_MANAGER](#bookmark_manager)
-- [ExTREME_DJ](#extreme_dj)
-  - [Konzeption und Entwicklungsphilosophie](#konzeption-und-entwicklungsphilosophie)
-- [MP3_TRIMMER](#mp3_trimmer)
-- [MP4_CONVERTER](#mp4_converter)
-- [RECHNER](#rechner)
-- [SHORT_PROMPTS](#short_prompts)
-- [TABLEVIEWER](#tableviewer)
-- [TEXT WRITER](#text-writer)
-- [ZEICHENZÄHLER](#zeichenzähler)
-- [ANLEITUNG](#anleitung)
-- [Projektstruktur](#projektstruktur)
-- [Backend und Performance](#backend-und-performance)
-- [Versionsregeln](#versionsregeln)
-- [Prüfstand / Einschränkungen](#prüfstand--einschränkungen)
-- [Technische Referenzen](#technische-referenzen)
-- [Versionshistorie](#versionshistorie)
+| Nr. | Kapitel |
+| :---: | --- |
+| 01 | [Überblick](#überblick) |
+| 02 | [Werkzeugstatus](#werkzeugstatus) |
+| 03 | [ANLEITUNG](#anleitung) |
+| 04 | [BILD_KONVERTER/KOMPRESSOR](#bild_konverterkompressor) |
+| 05 | [BOOKMARK_MANAGER](#bookmark_manager) |
+| 06 | [ExTREME_DJ](#extreme_dj) |
+| 07 | [MP3_TRIMMER](#mp3_trimmer) |
+| 08 | [MP4_CONVERTER](#mp4_converter) |
+| 09 | [RECHNER](#rechner) |
+| 10 | [SHORT_PROMPTS](#short_prompts) |
+| 11 | [TABLEVIEWER](#tableviewer) |
+| 12 | [TEXT WRITER](#text-writer) |
+| 13 | [ZEICHENZÄHLER](#zeichenzähler) |
+| 14 | [Installation und Start (Windows)](#installation-und-start-windows) |
+| 15 | [Externe Medienkomponenten (FFmpeg / libmpv-2)](#externe-medienkomponenten-ffmpeg--libmpv-2) |
+| 16 | [Oberfläche](#oberfläche) |
+| 17 | [Projektstruktur](#projektstruktur) |
+| 18 | [Backend und Performance](#backend-und-performance) |
+| 19 | [Versionshistorie](#versionshistorie) |
+| 20 | [Prüfstand / Einschränkungen](#prüfstand--einschränkungen) |
+| 21 | [Technische Referenzen](#technische-referenzen) |
+
+---
+
+**Version 1.17.1 · BETA_VERSION** · Windows 10/11 · Python / Qt 6
 
 ## Überblick
 
-ExTREME_TOOLBOX ist eine modulare, lokal arbeitende Windows-Desktop-Anwendung mit nativer Qt-6-Oberfläche. Sie vereint Medienbearbeitung, Bildverarbeitung, Lesezeichenverwaltung, präzise Ganzzahlberechnungen, Promptverwaltung, Tabellenanalyse, Unicode-Textstatistik und einen nativen A4-Texteditor in einem einheitlichen Metallic-Design. Alle elf Hauptbuttons sind aktiv; TEXT WRITER trägt den Status BETA_VERSION. Fachliche Berechnungen erfolgen direkt, ohne Ergebnis-Cache, Suchindex oder Datenbank.
+ExTREME_TOOLBOX ist eine modulare, lokal arbeitende Windows-Desktop-Anwendung mit nativer Qt-6-Oberfläche. Sie vereint Medienbearbeitung, Bildverarbeitung, Lesezeichenverwaltung, präzise Ganzzahlberechnungen, Promptverwaltung, Tabellenanalyse, Unicode-Textstatistik und einen nativen A4-Texteditor in einem einheitlichen Metallic-Design. Alle elf registrierten Hauptbuttons sind aktiv; TEXT WRITER trägt den Status BETA_VERSION. Fachliche Berechnungen erfolgen direkt, ohne Ergebnis-Cache, Suchindex oder Datenbank.
 
 ![Technologieübersicht: Python, Qt 6, Windows, FFmpeg und libmpv](docs/images/technology.png)
 
@@ -44,100 +45,6 @@ ExTREME_TOOLBOX ist eine modulare, lokal arbeitende Windows-Desktop-Anwendung mi
 | Mutagen | Audio-Metadaten und ID3-Tags |
 | FFmpeg · FFprobe | Medienanalyse, Audiokonvertierung, Schnitt und Wellenformen |
 | libmpv-2 | Unabhängige Audio-/Videowiedergabe im DJ-Werkzeug |
-
-## Aktualisierungsübersicht
-
-**Release 1.17.0 – TEXT WRITER: Absatzausrichtung, Listen und Lineal**
-
-- Zwei reine Symbolbuttons rechts neben Durchstreichen: AUSRICHTEN und LISTENERSTELLUNG. Vier Absatzausrichtungen (Standard links), sieben Listensymbole, eingerückte Unterlisten und LISTENMODUS-Badge links von BETA_VERSION.
-- Horizontales Zentimeterlineal mit verschiebbarem Einzugsmarker. Einzug wird auf Folgeabsätze übernommen; Doppel-Return bzw. Rechtsklick setzt den jeweiligen Modus zurück. Das A4-Seitenlayout und der rechte Platzhalter bleiben erhalten.
-- Native Absatz-/Listenobjekte, keine anwendungseigenen Berechnungs-Caches, Suchindizes oder Datenbankzugriffe. Der Lineal-Drag übernimmt die Absatzformatierung erst beim Loslassen; unveränderte Mausauswahl löst keine zusätzliche Formatleisten-Synchronisierung aus. Keine zusätzlichen Abhängigkeiten.
-
-**Vorheriges Release 1.16.1 – ExTREME_DJ: Konzeption und Entwicklungsphilosophie**
-
-- Dauerhafter Abschnitt zur Entwicklungsphilosophie im [ExTREME_DJ-Kapitel](#konzeption-und-entwicklungsphilosophie): lokale, internetunabhängige Medienwiedergabe ohne Streaming-Plattform-Werbung, bewusst reduzierter Funktionsumfang und flexible Videoausgabe auf weiteren Bildschirmen. Keine funktionalen Änderungen; nur Dokumentation und Versionsstand aktualisiert.
-
-**Vorheriges Release 1.16.0 – ExTREME_DJ: Playlist speichern und laden**
-
-- Zwei reine Symbolbuttons (Diskette und offener Ordner) stehen links neben dem Entkopplungsbutton der PLAYLIST-Titelleiste; Tooltips und zugängliche Namen: PLAYLIST_SPEICHERN, PLAYLIST_LADEN.
-- Beide Dateidialoge öffnen standardmäßig im mitgelieferten Hauptverzeichnis-Unterordner `PLAYLISTS/`. Fehlt er, wird er beim Öffnen neu erstellt. Ein anderer Ordner kann bewusst im Dialog ausgewählt werden.
-- JSON-Dateien enthalten Formatversion und absolute lokale MP3-/MP4-Pfade in Listenreihenfolge, einschließlich mehrfach vorhandener Titel und bereits gespielter Einträge. Keine Musik-/Videokopie und keine Speicherung des Wiedergabezustands, keine Datenbank, kein Cache oder Suchindex. Das Speichern ersetzt die Datei erst nach erfolgreichem Schreiben.
-- Laden ersetzt die bisherige Warteschlange durch die gültigen Titel, mit frischen Wiedergabestatus. Bereits gestartete Decks und laufende Übergänge bleiben wie beim Leeren der Playlist erhalten. Fehlende/ungültige Medien werden gemeldet und übersprungen; sind sämtliche Pfade ungültig oder ist die JSON-Datei fehlerhaft, bleibt die bisherige Liste erhalten. Eine gültige leere Playlist leert die Liste. Abbrechen verändert nichts.
-- Ein Dateisystemtest pro unterstütztem Pfad, eine gebündelte Zeilenaktualisierung ohne Zwischen-Refresh und die bestehende einmalige, verzögerte Deck-Planung. Keine neuen Abhängigkeiten oder Hintergrundprozesse.
-
-**Vorheriges Release 1.15.0 – ExTREME_DJ: animierte Titelinformation**
-
-- Direkt unter VIDEO_ON/OFF stehen die unabhängigen Checkboxen TITELINFO_ON/OFF und TITELINFO_ALL. Beim Öffnen gilt TITELINFO_ON; ALL ist deaktiviert und nicht auswählbar. OFF gibt ALL frei. ALL dauerhaft aktivieren oder durch erneutes Anklicken deaktivieren. Rückkehr zu ON deaktiviert und entmarkiert ALL automatisch.
-- ON: Ab Medienposition 10 s erscheint links unten ein rot-silbernes Metallic-Badge mit animierter Einblendung und Lichtreflex, im Format `Interpret | Titel`. Nach 5 s Anzeigezeit beginnt die 0,6 s lange Ausblendung (10–15 s inklusive Einblendung, danach Ausblendung). ALL: dieselbe Titelinformation dauerhaft während der Wiedergabe. OFF ohne ALL: keine Titelinformation im VIDEO-Panel.
-- Das Badge folgt dem sichtbaren Deck (auch bei Crossfade), der Medienposition und der Video-Fläche in angedockter, entkoppelter und Vollbildansicht. Bei Pause bleibt die aktuelle Phase stehen, bei STOP/Ende oder fehlender aktiver Quelle verschwindet es. Beide Titelmodi funktionieren unabhängig von VIDEO_ON/OFF und damit auch über dem MP3-Standbild bzw. der schwarzen MP4-Fläche.
-- Interpret und Titel stammen aus der ohnehin vorhandenen FFprobe-Abfrage (Container- vor Audio-/Video-Stream-Tags). Ohne Tags dient ein Dateiname `Interpret - Titel` bzw. der Dateiname als Titel; fehlender Interpret wird als „Unbekannter Interpret“ bezeichnet. Bei begrenztem Platz kann die Darstellung gekürzt werden. Das Zusatzvideo liefert keine Titelinformationen.
-- Eine native, mausdurchlässige Badge-Ebene über den vorhandenen libmpv-Flächen verwendet die vorhandenen Positionsmeldungen. Kein zusätzlicher Analyseprozess, kein dauerhafter Animationstimer, kein Berechnungs-Cache, Suchindex oder Datenbankzugriff. Unveränderte sichtbare Zustände verursachen keine zusätzlichen Badge-Render-, Geometrie- oder Maskenoperationen. Audio, Video-Schleife, Übergänge und Playlist-Logik bleiben erhalten. Siehe Prüfstand und Einschränkungen.
-
-**Vorheriges Release 1.14.0 – ExTREME_DJ: VIDEO_ON / VIDEO_OFF und Dancing_Queen**
-
-- Am Ende der Box ÜBERGANG befindet sich eine unabhängige Checkbox mit der aktuellen Beschriftung VIDEO_ON (Standard) bzw. VIDEO_OFF. Sie gilt für beide Decks, auch für vorab geladene Playlist-Titel, und kann bei laufender Wiedergabe oder ausgeschalteten Übergängen umgeschaltet werden.
-- VIDEO_ON zeigt MP4-Videos mit Originalton. MP3 verwendet stattdessen `logos/Dancing_Queen.mp4` als stumme Endlosschleife, unabhängig von der Länge der Musik. VIDEO_OFF blendet MP4-Bilder aus und deaktiviert die Videospur bei MP4 mit Audio; bei MP3 wird `logos/Dancing_Queen.webp` angezeigt. Beide Original-Mediendateien sind enthalten. Bei MP4 ohne Audiospur bleibt die Medienzeit bei ausgeblendetem Bild erhalten; es wird kein Ton erzeugt.
-- Titel und Interpret entfallen ausschließlich in der VIDEO-Fläche; Deck-Dateinamen und Playlist bleiben erhalten. Bei MP3-Pause hält der Bildlauf an; ohne aktives MP3 erscheint das Standbild, sofern ein MP3 geladen ist. Der gemeinsame Video-Prozess wird beim Laden des ersten MP3 pausiert vorgeladen, um die Startverzögerung zu reduzieren, pausiert bei einem Wechsel zu einer anderen Medienart und wird bei VIDEO_OFF bzw. beim Schließen beendet. Bei einem Fehler im Zusatzvideo bleibt das MP3-Audio aktiv und das Standbild wird angezeigt.
-- Keine zusätzliche Metadatenanalyse, keine Berechnungs-Caches, Suchindizes oder Datenbanken. Ein gemeinsamer stummer Bildprozess statt je eines pro MP3-Deck; nur Zustandswechsel werden gemeldet. Die Deck-Audiosteuerung, Übergangsberechnungen und Playlist-Planung bleiben unverändert. Technische Referenzen: [mpv Reference Manual](https://mpv.io/manual/stable/) und [Qt QCheckBox](https://doc.qt.io/qtforpython-6/PySide6/QtWidgets/QCheckBox.html).
-- Prüfstand siehe [Prüfstand / Einschränkungen](#prüfstand--einschränkungen).
-
-**Vorheriges Release 1.13.1 – TEXT WRITER: kompakte, einzeilige Formatierungsleiste**
-
-Diese frühere Patch-Version verbesserte die Anordnung der permanent sichtbaren Formatierungswerkzeuge im bestehenden TEXT WRITER (BETA_VERSION). Die bisherige werkzeugübergreifende Sammelübersicht wird durch die ausführliche Beschreibung der aktuellen Versionsänderung ersetzt.
-
-### Oberfläche und Bedienung
-
-| Bedienelement | Anpassung in 1.13.1 |
-| --- | --- |
-| SCHRIFTARTEN | Kompaktes Auswahlfeld mit 110–180 logischen Qt-Pixeln Breite; die vorhandene native Systemschriftvorschau und die Schriftartenauswahl bleiben erhalten. |
-| SCHRIFTGRÖSSE | Direkt rechts neben dem Schriftartenfeld, 110 px breit; unverändert 46 Größen von 5 bis 50 px in Einerschritten. |
-| Formatierungsbuttons | FETTSCHRIFT, KURSIV, UNTERSTREICHEN und DURCHGESTRICHEN liegen rechts neben SCHRIFTGRÖSSE in derselben Bedienelementzeile; unveränderte Symbolbuttons mit jeweils 36 × 36 px und bisherigen Zuständen. |
-| Schmale Fenster | Die Formatleiste bleibt oberhalb des Editors; bei Platzmangel wird horizontal gescrollt, statt die Buttons in eine zweite Bedienzeile umzubrechen. |
-
-Die Beschriftungen SCHRIFTARTEN und SCHRIFTGRÖSSE stehen weiterhin oberhalb ihrer Auswahlfelder. Die Formatierungsfunktionen für markierten Text und die Eingabeposition, das native A4-Seitenlayout, die 75/25-Aufteilung, das Metallicdesign und beide BETA_VERSION-Badges bleiben unverändert. Die integrierte ANLEITUNG beschreibt die neue Anordnung.
-
-### Technische Umsetzung und Performance
-
-Die Rasteranordnung in `app/tools/text_writer/page.py` führt alle sechs Bedienelemente in einer einzigen Zeile zusammen. Die begrenzte Breite des Schriftartenfelds verhindert, dass es die verfügbare Werkzeugleiste vollständig beansprucht. Qt übernimmt die Größenverteilung und den horizontalen Überlauf; es werden keine eigenen Resize-Schleifen, zusätzlichen Fontlisten, Berechnungs-Caches, Suchindizes oder Datenbanken eingeführt. Die vorhandenen Formatierungsmethoden und die Dokument-/Seitenlogik wurden nicht geändert. Die Umsetzung orientiert sich an der offiziellen Dokumentation zu [Qt Layout Management](https://doc.qt.io/qt-6/layout.html) und [QComboBox](https://doc.qt.io/qtforpython-6/PySide6/QtWidgets/QComboBox.html).
-
-### Prüfung und Bereitstellung
-
-Die Rasterpositionen, Breitenbegrenzungen, Scrollrichtlinien, vier Symbolbuttons, alle 46 Schriftgrößen und 55 simulierte Signalauslösungen wurden anhand der tatsächlichen Toolbar-Methode mit Qt-Ersatzobjekten geprüft. Sämtliche Python-Dateien wurden syntaktisch geprüft. Der Vergleich mit Version 1.13.0 bestätigt unveränderte Formatierungsmethoden und unveränderte Editor-/Seitengeometrie. PySide6 war in der Prüfumgebung nicht verfügbar; auch der Installationsversuch lieferte kein Paket. Ein nativer Qt-/Windows-Rendering- und Interaktionstest ist daher weiterhin offen. Die Tests sind keine GUI- oder Gesamtperformance-Messung; eine vollständige projektweite Engpassfreiheit wird nicht behauptet. Keine Testdateien wurden gespeichert oder in das Release übernommen.
-
-## Installation und Start (Windows)
-
-1. Das vollständige Release-ZIP herunterladen (oder dieses Repository als ZIP herunterladen), entpacken und den Ordner `ExTREME_TOOLBOX` an einen beschreibbaren Speicherort verschieben, z. B. in den Dokumente-Ordner. Nicht direkt aus dem ZIP starten. Bei Updates `external/`, `database/` sowie die vorhandene `app/tools/web/shortprompts/prompt_generator_defaults.json` sichern und in eine sauber entpackte Installation übernehmen.
-2. [Python für Windows](https://www.python.org/downloads/windows/) herunterladen (3.10–3.13, 64 Bit empfohlen; eine mit den benötigten PySide6-/Pillow-Versionen kompatible Version wählen). Im Installationsprogramm „Add Python to PATH“ aktivieren, die benutzerdefinierte Installation wählen und Python für alle Benutzer installieren. Python oder der `py`-Launcher muss verfügbar sein.
-3. `ExTREME_TOOLBOX.bat` doppelklicken. Die BAT prüft [PySide6](https://pypi.org/project/PySide6/), [Pillow](https://pypi.org/project/Pillow/), [NumPy](https://pypi.org/project/numpy/), [OpenCV Headless](https://pypi.org/project/opencv-python-headless/) und [Mutagen](https://pypi.org/project/mutagen/) und installiert fehlende Bibliotheken mit `pip --no-user --no-cache-dir` in die globalen Site-Packages der ausgewählten Python-Installation. Es wird keine virtuelle Umgebung angelegt oder genutzt. Wenn Bibliotheken fehlen oder nicht importierbar sind, fordert der Starter unter Windows automatisch über die Benutzerkontensteuerung (UAC) Administratorrechte für den Installationsprozess an, sofern er nicht bereits erhöht läuft. Die Abfrage bestätigen; nur die Installation wird automatisch erhöht, nicht die Anwendung. Bei bereits verwendbaren Bibliotheken erfolgt keine UAC-Abfrage und keine erneute Installation. Nach der Installation werden Versionen und Importe in einem neuen Python-Prozess geprüft. Bei Abbruch der Freigabe oder fehlgeschlagener Installation bleibt der Starter mit einer Fehlermeldung stehen. Internetzugriff ist bei einer erforderlichen Installation notwendig. Für eine echte systemweite Installation muss Python selbst für alle Benutzer installiert sein.
-4. Nach erfolgreicher Abhängigkeitsprüfung startet das Hauptfenster automatisch. Beim Start entstehen `database/extremetoolboxdatabase` (SQLite, noch ohne Anwendungstabellen) und die Desktopverknüpfung **ExTREME_TOOBOX** mit `Logo_2.ico`. Der Name der Verknüpfung entspricht exakt der Vorgabe.
-
-5. Optional unter EINSTELLUNGEN → AUFLÖSUNG die gewünschte Größe auswählen und STANDARD SPEICHERN anklicken. Ein aktives Werkzeug über seinen Hauptbutton öffnen. Für ExTREME_DJ vor der ersten Medienwiedergabe die Medienkomponenten wie im nächsten Abschnitt importieren. MP4_CONVERTER und MP3_TRIMMER benötigen FFmpeg und FFprobe; die übrigen aktiven Werkzeuge benötigen diese Komponenten nicht. ANLEITUNG erklärt den Import Schritt für Schritt.
-
-Der BAT-Starter versucht, einen eigenen klassischen Windows-Konsolenhost zu öffnen. Nach dem Aufbau der GUI blendet Python die dedizierte Konsole aus. Beim Beenden endet der Python-Prozess, und die per `/c` gestartete BAT-Konsole wird geschlossen. Gemeinsam genutzte bzw. nicht sichtbare Pseudokonsolen werden nicht ausgeblendet. Startfehler bleiben zur Diagnose sichtbar. Ein systemweit installiertes Python kann auch über `python -s main.py` starten; dabei wird eine fremde Konsole nicht ausgeblendet.
-
-## Oberfläche
-
-- Standardfenster: 1440 × 900 logische Qt-Pixel; frei verschiebbar an der Titelleiste, vergrößerbar/verkleinerbar an allen Kanten und Ecken. Zwölf wählbare Größen von 800 × 600 bis 3840 × 2160. Die gespeicherte Auswahl bleibt nach dem Neustart erhalten (Qt QSettings); kleinere Bildschirme begrenzen die tatsächlich sichtbare Fenstergröße, ohne die gespeicherte Auswahl zu verändern. Die Hauptansicht ordnet ihr Raster neu an, einzelne Werkzeuge stapeln bei schmalen Fenstern ihre Bereiche (SHORT_PROMPTS bleibt horizontal 80/20), und Einstellungen sowie Bedienfelder sind scrollbar.
-- Schriftfamilie: Montserrat nur bei lokal installierter und für Qt verfügbarer Schrift unter Windows; andernfalls unverändert Segoe UI mit bisherigem Fallback. Keine Fontdateien oder Fontdownloads.
-- Schwarz / `#2A0101`, animierte Metallic-Leisten und eckige Buttons mit Symbolen, Hover- und Druckzuständen.
-- Titelleiste: Logo links, Projektname und Version zentriert, Minimieren, Vollbild, Beenden und Einstellungen rechts.
-- Hauptansicht mit `Logo_1.webp`, quadratischen Werkzeugbuttons (150 × 150 logische Pixel) mit Symbol und lesbarer Beschriftung innerhalb der Buttonfläche. ANLEITUNG steht unabhängig von der Locale immer an erster Stelle. Alle übrigen Originalbezeichnungen werden über Qt QCollator nach aktiver Locale sortiert. Deutsch (Österreich) ist die initiale Locale; Sprachwechsel ist noch nicht implementiert.
-- Alle elf Hauptbuttons sind aktiv. **TEXT WRITER** trägt das bronze/goldene **BETA_VERSION**-Badge (auch in der Werkzeugkopfzeile); **ZEICHENZÄHLER** behält sein grünes **NEW**-Badge. Die Badges der Hauptbuttons sitzen rechts oben innerhalb der Buttons und sind metallisch animiert.
-- Einstellungen: FFMPEG_&_LIBMPV-2 und AUFLÖSUNG sind aktiv; die aktuell gespeicherte Größe trägt das Badge **STANDARD**. Auswahl mit **STANDARD SPEICHERN** übernehmen. DUNKLE/HELLE_ANSICHT, USERDATEN und SPRACHAUSWAHL bleiben vorbereitet.
-- Der Footer enthält links die Statusfelder FFMPEG und LIBMPV-2 sowie rechts BETA_VERSION und BEENDEN (global, mit Bestätigungsdialog). Der Titelleisten-Schließen-Button beendet in der Hauptansicht die Anwendung; bei geöffneten Werkzeugseiten wird zuerst `stop_tasks()` aufgerufen und die Hauptansicht wiederhergestellt.
-
-## Externe Medienkomponenten (FFmpeg / libmpv-2)
-
-**Vorbereitung:** Einen vollständigen statischen Windows-Build über [FFmpeg](https://ffmpeg.org/download.html) herunterladen und entpacken (für MP3 mit libmp3lame). Für ExTREME_DJ zusätzlich einen passenden Windows-libmpv-Build über [mpv](https://mpv.io/installation/) herunterladen und entpacken. Eine 64-Bit-Python-Installation benötigt die passende 64-Bit-DLL. Nicht den normalen mpv-Player mit der DLL verwechseln.
-
-1. EINSTELLUNGEN öffnen und **FFMPEG_&_LIBMPV-2** ausklappen.
-2. **FFMPEG BIN-ORDNER AUSWÄHLEN** anklicken. Den Ordner auswählen, der alle drei Dateien `ffmpeg.exe`, `ffplay.exe` und `ffprobe.exe` enthält. Ein Dialog für den Ordner genügt; einzelne Dateien müssen nicht separat ausgewählt werden. Nur die drei benötigten Dateien werden nach `external/ffmpeg/` kopiert.
-3. **LIBMPV-2.DLL AUSWÄHLEN** anklicken und `libmpv-2.dll` auswählen. Die DLL wird getrennt von FFmpeg nach `external/libmpv/` kopiert.
-4. Die Prüfung startet automatisch; beim nächsten Programmstart werden vorhandene Komponenten erneut geprüft. Grün im Footer bedeutet erfolgreiche Start-/API-Prüfung aller erforderlichen Dateien. Einzelheiten und Fehler sind im Accordion und als Tooltip sichtbar. Eine fehlende oder defekte Datei wird nicht als bereit gezählt.
-
-Nur vertrauenswürdige Windows-Builds verwenden: Die Prüfung führt die ausgewählten Programme unter den normalen Benutzerrechten aus und lädt die DLL in einem getrennten Python-Prozess. Für FFmpeg ist ein eigenständig lauffähiger (statischer) Windows-Build vorgesehen; bei Builds mit nicht vorhandenen zusätzlichen DLL-Abhängigkeiten schlägt die Startprüfung fehl. libmpv muss zur Architektur der verwendeten Python-Installation passen und alle notwendigen Abhängigkeiten auflösen können. Es werden ausschließlich die vier angeforderten Dateien importiert, keine zusätzlichen DLLs. Die Prüfungen sind keine vollständigen Medienwiedergabe-/Konvertierungstests und keine Sicherheitsprüfung der Binärdateien.
-
-Die Dateien werden nicht mit diesem Release ausgeliefert, sondern lokal vom Nutzer bereitgestellt. Sie werden weder in das globale PATH eingetragen noch in die Datenbank geladen. Der Ordner `external/` ist in `.gitignore` ausgeschlossen (außer `.gitkeep`); beim Aktualisieren des Projekts vorhandene externe Dateien behalten. ExTREME_DJ nutzt `ffmpeg.exe`, `ffprobe.exe` und `libmpv-2.dll`; `ffplay.exe` ist Teil des bestehenden vollständigen FFmpeg-Imports, wird für diese Wiedergabe aber nicht benötigt. MP3_TRIMMER nutzt FFmpeg und FFprobe sowie Qt Multimedia. MP4_CONVERTER benötigt FFmpeg und FFprobe mit libmp3lame. Offizielle Quellen: [FFmpeg](https://ffmpeg.org/download.html), [mpv](https://mpv.io/installation/).
 
 ## Werkzeugstatus
 
@@ -154,6 +61,12 @@ Die Dateien werden nicht mit diesem Release ausgeliefert, sondern lokal vom Nutz
 | <img src="docs/images/table.png" width="48" alt="TABLEVIEWER"> | [TABLEVIEWER](#tableviewer) | CSV-/TXT-Tabellen anzeigen und durchsuchen | Aktiv |
 | <img src="docs/images/text.png" width="48" alt="TEXT_WRITER"> | [TEXT WRITER](#text-writer) | A4-Texteditor und Schriftformatierung | Aktiv · BETA_VERSION |
 | <img src="docs/images/count.png" width="48" alt="ZEICHENZÄHLER"> | [ZEICHENZÄHLER](#zeichenzähler) | Unicode-Textstatistik, Worthäufigkeit und Dokumentimport | Aktiv · NEW |
+
+**Nicht freigeschaltet:** TERMINPROMPT ist als natives Modul vorhanden, jedoch nicht in der Hauptbutton-Registry registriert. Die vorbereitete Seite erfasst bis zu 100 Termine mit jeweils bis zu fünf Erinnerungsangaben und speichert sie als Termine.txt. Sie ist über die reguläre Oberfläche derzeit nicht erreichbar.
+
+## ANLEITUNG
+
+Erster Hauptbutton, Buchsymbol und native Toolbox-Seite. Zwölf beim Öffnen geschlossene Accordions: elf Hauptbuttons (einschließlich ANLEITUNG und TEXT WRITER als Beta-Werkzeug), zusätzlich FFMPEG & LIBMPV-2. Beschreibt Zweck, Bedienung, Funktionen, Abhängigkeiten und Einschränkungen. Der Medienabschnitt enthält die schrittweise Installation mit verlinkten Downloadquellen, Import der drei EXE-Dateien und der DLL, Dateipfaden, Statuskontrolle und Fehlerhilfe. Keine externen Medienkomponenten zum Lesen der Anleitung erforderlich.
 
 ## BILD_KONVERTER/KOMPRESSOR
 
@@ -192,7 +105,7 @@ Die Kernidee von ExTREME_DJ ist damit ein schlanker, verständlich bedienbarer M
 
 ### Bedienung
 
-1. Einen eigenständig lauffähigen Windows-Build von [FFmpeg](https://ffmpeg.org/download.html) und einen passenden [libmpv-Windows-Build](https://mpv.io/installation/) herunterladen. Unter EINSTELLUNGEN → FFMPEG_&_LIBMPV-2 den FFmpeg-bin-Ordner (mit `ffmpeg.exe`, `ffplay.exe`, `ffprobe.exe`) und die `libmpv-2.dll` wie oben beschrieben importieren. libmpv muss zur Architektur der Python-Installation passen und alle benötigten DLL-Abhängigkeiten auflösen können.
+1. Einen eigenständig lauffähigen Windows-Build von [FFmpeg](https://ffmpeg.org/download.html) und einen passenden [libmpv-Windows-Build](https://mpv.io/installation/) herunterladen. Unter EINSTELLUNGEN → FFMPEG_&_LIBMPV-2 den FFmpeg-bin-Ordner (mit `ffmpeg.exe`, `ffplay.exe`, `ffprobe.exe`) und die `libmpv-2.dll` wie im Abschnitt [Externe Medienkomponenten](#externe-medienkomponenten-ffmpeg--libmpv-2) beschrieben importieren. libmpv muss zur Architektur der Python-Installation passen und alle benötigten DLL-Abhängigkeiten auflösen können.
 2. ExTREME_DJ öffnen. Eine lokale MP3- oder MP4-Datei aus dem Explorer auf DECK A oder DECK B ziehen (jeweils eine Datei pro Drop). Das Medium wird zunächst pausiert geladen. Die Plattenteller bleiben bei beiden Dateiformaten sichtbar. Bei VIDEO_ON (Standard) zeigt die separate VIDEO-Fläche das Originalvideo von MP4 bzw. die stumme Schleife Dancing_Queen.mp4 bei MP3. Bei VIDEO_OFF wird MP4 nur hörbar wiedergegeben (schwarze VIDEO-Fläche); MP3 zeigt Dancing_Queen.webp; Titelinformationen werden unabhängig davon durch die beiden Titelinfo-Checkboxen gesteuert. MP3 mit Pause hält die Schleife an; vor dem Start und nach STOP bzw. Ende erscheint das Standbild, solange ein MP3 geladen bleibt. Eine neue Datei ersetzt ausschließlich das Medium des betreffenden Decks.
 3. START spielt das geladene Medium ab bzw. setzt es nach PAUSE fort. PAUSE hält es an der aktuellen Position an. STOP hält die Wiedergabe an und setzt die Position auf den Anfang zurück, ohne das Medium zu entladen. Nach Erreichen des Endes startet START das Medium erneut am Anfang. Beide Decks lassen sich gleichzeitig und unabhängig bedienen. PLAY, PAUSE und STOPP erscheinen ausschließlich als vergrößerte Symbole mit Tooltips. Bei einer Überblendung wechselt die sichtbare Quelle in der Mitte des Übergangs; bei unabhängiger gleichzeitiger Wiedergabe wird das zuletzt gestartete Deck gezeigt. Die Audioausgabe beider Decks bleibt unabhängig. Die neue Übergangsbox regelt die Lautstärke automatisch; ein manueller Mixer ist nicht enthalten. Die Playlist-Verwaltung ist integriert.
 4. Unter den beiden Decks liegen die Wellenformen von A und B mit Zeitachsen in Minuten und Sekunden. Die vertikale helle Linie folgt der tatsächlichen Wiedergabeposition von libmpv (keine künstlich hochgezählte Zeit). Die Plattenteller drehen sich entsprechend der Wiedergabezeit; bei Pause oder Stop halten sie an. MP4 ohne Audiospur zeigt eine flache Zeitachse mit entsprechendem Hinweis.
@@ -295,7 +208,6 @@ Rechts neben DIVISION folgen in jedem Rechenschritt die vier Symbolbuttons **HEX
 
 Die CSV verwendet UTF-8 mit BOM, Semikolon als Trennzeichen, Anführungszeichen um alle Felder und CRLF-Zeilenenden. Eine Kopfzeile und genau eine physische Datenzeile je Rechenschritt enthalten Schritt, Format, Eingabe A, Rechenart, Eingabe B, Ergebnis/Quotient, Rest und Kontrollwert (die beiden letzten Felder bleiben bei Nichtdivision leer). Numerische Werte werden im jeweiligen Schrittformat ohne Rundung exportiert; bei Tabellenprogrammen die Zahlenspalten ausdrücklich als Text importieren, damit führende Zeichen und Langzahlen nicht automatisch interpretiert werden.
 
-
 ## SHORT_PROMPTS
 
 Native Kategoriebaumansicht links (80 % des horizontalen Arbeitsbereichs), Promptgenerator rechts (20 %), Suche oberhalb des Promptgenerators, Auf-/Zuklappen, Hinzufügen/Löschen und Kopieren. Bei kleinen Fenstern ist der Generatorbereich scrollbar. Beide Baumspalten sind gleich breit (50/50), Beschreibungen und Kurzprompts mehrzeilig. Das Kopiersymbol rechts neben dem jeweiligen Prompt kopiert nur diesen. Doppelklick fügt den Prompt am Ende des Generators ein; mehrere Prompts werden durch Leerzeichen getrennt. Bestehende JSON-Datei und atomare Speicherung bleiben erhalten.
@@ -379,9 +291,61 @@ Für Worthäufigkeiten wird ausschließlich die Wortdarstellung Unicode-NFC-norm
 
 Originaldateien werden nicht verändert. Bilder, eingebettete Objekte, Kommentare, gelöschte Überarbeitungen, automatisch erzeugte Nummerierungen und nicht gespeicherte Feldwerte sind keine auslesbaren Klartextbestandteile. DOCX-Formatierung wird bewusst nicht übernommen. Eingebettete `altChunk`-Inhalte, beschädigte oder geschützte Dokumente können einen erneuten Export als reguläres DOCX erfordern; Fehler werden gemeldet, bisheriger Text bleibt erhalten. Bei DOC-Konvertierung können formatabhängige Abweichungen auftreten.
 
-## ANLEITUNG
+## Installation und Start (Windows)
 
-Erster Hauptbutton, Buchsymbol und native Toolbox-Seite. Zwölf beim Öffnen geschlossene Accordions: elf Hauptbuttons (einschließlich ANLEITUNG und TEXT WRITER als Beta-Werkzeug), zusätzlich FFMPEG & LIBMPV-2. Beschreibt Zweck, Bedienung, Funktionen, Abhängigkeiten und Einschränkungen. Der Medienabschnitt enthält die schrittweise Installation mit verlinkten Downloadquellen, Import der drei EXE-Dateien und der DLL, Dateipfaden, Statuskontrolle und Fehlerhilfe. Keine externen Medienkomponenten zum Lesen der Anleitung erforderlich.
+### Voraussetzungen und Bezugsquellen
+
+| Komponente | Bezugsquelle | Einsatz |
+| --- | --- | --- |
+| Python 3.10–3.13 (64 Bit empfohlen) | [Windows-Downloads](https://www.python.org/downloads/windows/) | Laufzeit |
+| pip | [Installationshilfe](https://pip.pypa.io/en/stable/installation/) | Paketinstallation |
+| PySide6 ≥ 6.8, < 7 | [PyPI](https://pypi.org/project/PySide6/) | Qt-Oberfläche |
+| Pillow ≥ 11, < 14 | [PyPI](https://pypi.org/project/Pillow/) | Bildverarbeitung |
+| NumPy ≥ 1.26, < 3 | [PyPI](https://pypi.org/project/numpy/) | Numerische Verarbeitung |
+| OpenCV Headless ≥ 4.8, < 5 | [PyPI](https://pypi.org/project/opencv-python-headless/) | Bildanalyse |
+| Mutagen ≥ 1.47, < 2 | [PyPI](https://pypi.org/project/mutagen/) | Audio-Metadaten |
+| FFmpeg | [Offizielle Downloads](https://ffmpeg.org/download.html) · [Windows-Builds](https://www.gyan.dev/ffmpeg/builds/) | Medienwerkzeuge |
+| libmpv-2 | [mpv-Installationsseite](https://mpv.io/installation/) · [Windows-Builds](https://github.com/shinchiro/mpv-winbuild-cmake/releases) | DJ-Wiedergabe |
+| LibreOffice (optional) | [Download](https://www.libreoffice.org/download/download-libreoffice/) | Ältere DOC-Dateien |
+| Montserrat (optional) | [Schriftfamilie](https://fonts.google.com/specimen/Montserrat) | Lokale Schriftwahl |
+| 7-Zip (optional) | [Download](https://www.7-zip.org/) | Archiv entpacken |
+
+Die Python-Pakete werden vom Starter automatisch installiert; ein separater Qt- oder C++-Compiler ist für die reguläre Installation mit verfügbaren Binärpaketen nicht erforderlich.
+
+### Einrichtung und Erststart
+
+1. Das vollständige Release-ZIP herunterladen (oder dieses Repository als ZIP herunterladen), entpacken und den Ordner `ExTREME_TOOLBOX` an einen beschreibbaren Speicherort verschieben, z. B. in den Dokumente-Ordner. Nicht direkt aus dem ZIP starten. Bei Updates `external/`, `database/` sowie die vorhandene `app/tools/web/shortprompts/prompt_generator_defaults.json` sichern und in eine sauber entpackte Installation übernehmen.
+2. [Python für Windows](https://www.python.org/downloads/windows/) herunterladen (3.10–3.13, 64 Bit empfohlen; eine mit den benötigten PySide6-/Pillow-Versionen kompatible Version wählen). Im Installationsprogramm „Add Python to PATH“ aktivieren, die benutzerdefinierte Installation wählen und Python für alle Benutzer installieren. Python oder der `py`-Launcher muss verfügbar sein.
+3. `ExTREME_TOOLBOX.bat` doppelklicken. Die BAT prüft [PySide6](https://pypi.org/project/PySide6/), [Pillow](https://pypi.org/project/Pillow/), [NumPy](https://pypi.org/project/numpy/), [OpenCV Headless](https://pypi.org/project/opencv-python-headless/) und [Mutagen](https://pypi.org/project/mutagen/) und installiert fehlende Bibliotheken mit `pip --no-user --no-cache-dir` in die globalen Site-Packages der ausgewählten Python-Installation. Es wird keine virtuelle Umgebung angelegt oder genutzt. Wenn Bibliotheken fehlen oder nicht importierbar sind, fordert der Starter unter Windows automatisch über die Benutzerkontensteuerung (UAC) Administratorrechte für den Installationsprozess an, sofern er nicht bereits erhöht läuft. Die Abfrage bestätigen; nur die Installation wird automatisch erhöht, nicht die Anwendung. Bei bereits verwendbaren Bibliotheken erfolgt keine UAC-Abfrage und keine erneute Installation. Nach der Installation werden Versionen und Importe in einem neuen Python-Prozess geprüft. Bei Abbruch der Freigabe oder fehlgeschlagener Installation bleibt der Starter mit einer Fehlermeldung stehen. Internetzugriff ist bei einer erforderlichen Installation notwendig. Für eine echte systemweite Installation muss Python selbst für alle Benutzer installiert sein.
+4. Nach erfolgreicher Abhängigkeitsprüfung startet das Hauptfenster automatisch. Beim Start entstehen `database/extremetoolboxdatabase` (SQLite, noch ohne Anwendungstabellen) und die Desktopverknüpfung **ExTREME_TOOBOX** mit `Logo_2.ico`. Der Name der Verknüpfung entspricht exakt der Vorgabe.
+
+5. Optional unter EINSTELLUNGEN → AUFLÖSUNG die gewünschte Größe auswählen und STANDARD SPEICHERN anklicken. Ein aktives Werkzeug über seinen Hauptbutton öffnen. Für ExTREME_DJ vor der ersten Medienwiedergabe die Medienkomponenten wie im nächsten Abschnitt importieren. MP4_CONVERTER und MP3_TRIMMER benötigen FFmpeg und FFprobe; die übrigen aktiven Werkzeuge benötigen diese Komponenten nicht. ANLEITUNG erklärt den Import Schritt für Schritt.
+
+Der BAT-Starter versucht, einen eigenen klassischen Windows-Konsolenhost zu öffnen. Nach dem Aufbau der GUI blendet Python die dedizierte Konsole aus. Beim Beenden endet der Python-Prozess, und die per `/c` gestartete BAT-Konsole wird geschlossen. Gemeinsam genutzte bzw. nicht sichtbare Pseudokonsolen werden nicht ausgeblendet. Startfehler bleiben zur Diagnose sichtbar. Ein systemweit installiertes Python kann auch über `python -s main.py` starten; dabei wird eine fremde Konsole nicht ausgeblendet.
+
+## Externe Medienkomponenten (FFmpeg / libmpv-2)
+
+**Vorbereitung:** Einen vollständigen statischen Windows-Build über [FFmpeg](https://ffmpeg.org/download.html) herunterladen und entpacken (für MP3 mit libmp3lame). Für ExTREME_DJ zusätzlich einen passenden Windows-libmpv-Build über [mpv](https://mpv.io/installation/) herunterladen und entpacken. Eine 64-Bit-Python-Installation benötigt die passende 64-Bit-DLL. Nicht den normalen mpv-Player mit der DLL verwechseln.
+
+1. EINSTELLUNGEN öffnen und **FFMPEG_&_LIBMPV-2** ausklappen.
+2. **FFMPEG BIN-ORDNER AUSWÄHLEN** anklicken. Den Ordner auswählen, der alle drei Dateien `ffmpeg.exe`, `ffplay.exe` und `ffprobe.exe` enthält. Ein Dialog für den Ordner genügt; einzelne Dateien müssen nicht separat ausgewählt werden. Nur die drei benötigten Dateien werden nach `external/ffmpeg/` kopiert.
+3. **LIBMPV-2.DLL AUSWÄHLEN** anklicken und `libmpv-2.dll` auswählen. Die DLL wird getrennt von FFmpeg nach `external/libmpv/` kopiert.
+4. Die Prüfung startet automatisch; beim nächsten Programmstart werden vorhandene Komponenten erneut geprüft. Grün im Footer bedeutet erfolgreiche Start-/API-Prüfung aller erforderlichen Dateien. Einzelheiten und Fehler sind im Accordion und als Tooltip sichtbar. Eine fehlende oder defekte Datei wird nicht als bereit gezählt.
+
+Nur vertrauenswürdige Windows-Builds verwenden: Die Prüfung führt die ausgewählten Programme unter den normalen Benutzerrechten aus und lädt die DLL in einem getrennten Python-Prozess. Für FFmpeg ist ein eigenständig lauffähiger (statischer) Windows-Build vorgesehen; bei Builds mit nicht vorhandenen zusätzlichen DLL-Abhängigkeiten schlägt die Startprüfung fehl. libmpv muss zur Architektur der verwendeten Python-Installation passen und alle notwendigen Abhängigkeiten auflösen können. Es werden ausschließlich die vier angeforderten Dateien importiert, keine zusätzlichen DLLs. Die Prüfungen sind keine vollständigen Medienwiedergabe-/Konvertierungstests und keine Sicherheitsprüfung der Binärdateien.
+
+Die Dateien werden nicht mit diesem Release ausgeliefert, sondern lokal vom Nutzer bereitgestellt. Sie werden weder in das globale PATH eingetragen noch in die Datenbank geladen. Der Ordner `external/` ist in `.gitignore` ausgeschlossen (außer `.gitkeep`); beim Aktualisieren des Projekts vorhandene externe Dateien behalten. ExTREME_DJ nutzt `ffmpeg.exe`, `ffprobe.exe` und `libmpv-2.dll`; `ffplay.exe` ist Teil des bestehenden vollständigen FFmpeg-Imports, wird für diese Wiedergabe aber nicht benötigt. MP3_TRIMMER nutzt FFmpeg und FFprobe sowie Qt Multimedia. MP4_CONVERTER benötigt FFmpeg und FFprobe mit libmp3lame. Offizielle Quellen: [FFmpeg](https://ffmpeg.org/download.html), [mpv](https://mpv.io/installation/).
+
+## Oberfläche
+
+- Standardfenster: 1440 × 900 logische Qt-Pixel; frei verschiebbar an der Titelleiste, vergrößerbar/verkleinerbar an allen Kanten und Ecken. Zwölf wählbare Größen von 800 × 600 bis 3840 × 2160. Die gespeicherte Auswahl bleibt nach dem Neustart erhalten (Qt QSettings); kleinere Bildschirme begrenzen die tatsächlich sichtbare Fenstergröße, ohne die gespeicherte Auswahl zu verändern. Die Hauptansicht ordnet ihr Raster neu an, einzelne Werkzeuge stapeln bei schmalen Fenstern ihre Bereiche (SHORT_PROMPTS bleibt horizontal 80/20), und Einstellungen sowie Bedienfelder sind scrollbar.
+- Schriftfamilie: Montserrat nur bei lokal installierter und für Qt verfügbarer Schrift unter Windows; andernfalls unverändert Segoe UI mit bisherigem Fallback. Keine Fontdateien oder Fontdownloads.
+- Schwarz / `#2A0101`, animierte Metallic-Leisten und eckige Buttons mit Symbolen, Hover- und Druckzuständen.
+- Titelleiste: Logo links, Projektname und Version zentriert, Minimieren, Vollbild, Beenden und Einstellungen rechts.
+- Hauptansicht mit `Logo_1.webp`, quadratischen Werkzeugbuttons (150 × 150 logische Pixel) mit Symbol und lesbarer Beschriftung innerhalb der Buttonfläche. ANLEITUNG steht unabhängig von der Locale immer an erster Stelle. Alle übrigen Originalbezeichnungen werden über Qt QCollator nach aktiver Locale sortiert. Deutsch (Österreich) ist die initiale Locale; Sprachwechsel ist noch nicht implementiert.
+- Alle elf Hauptbuttons sind aktiv. **TEXT WRITER** trägt das bronze/goldene **BETA_VERSION**-Badge (auch in der Werkzeugkopfzeile); **ZEICHENZÄHLER** behält sein grünes **NEW**-Badge. Die Badges der Hauptbuttons sitzen rechts oben innerhalb der Buttons und sind metallisch animiert.
+- Einstellungen: FFMPEG_&_LIBMPV-2 und AUFLÖSUNG sind aktiv; die aktuell gespeicherte Größe trägt das Badge **STANDARD**. Auswahl mit **STANDARD SPEICHERN** übernehmen. DUNKLE/HELLE_ANSICHT, USERDATEN und SPRACHAUSWAHL bleiben vorbereitet.
+- Der Footer enthält links die Statusfelder FFMPEG und LIBMPV-2 sowie rechts den Urheberhinweis Created by 404-Brain-Not-Found81@AndreasKerschhofer, BETA_VERSION und BEENDEN (global, mit Bestätigungsdialog). Der Titelleisten-Schließen-Button beendet in der Hauptansicht die Anwendung; bei geöffneten Werkzeugseiten wird zuerst `stop_tasks()` aufgerufen und die Hauptansicht wiederhergestellt.
 
 ## Projektstruktur
 
@@ -391,7 +355,7 @@ ExTREME_TOOLBOX/
 ├── ExTREME_TOOLBOX.bat           # Windows-Starter
 ├── requirements.txt
 ├── README.md
-├── PLAYLISTS/                   # JSON-Playlist-Dateien (initial leer)
+├── PLAYLISTS/                   # JSON-Playlist-Dateien
 ├── docs/images/                 # Lokale Dokumentationsgrafiken
 ├── app/
 │   ├── config.py                # Projektname, Version, zentrale Pfade
@@ -406,6 +370,7 @@ ExTREME_TOOLBOX/
 │   │   ├── mp4/                # MP4-Import, Konvertierung und Tags
 │   │   ├── text_writer/       # A4-Texteditor, Seitengeometrie und Formatleiste
 │   │   ├── zeichenzaehler/     # Native Textanalyse, Wortstatistik und Dokumentimport
+│   │   ├── terminprompt/       # Vorbereitet, nicht registriert
 │   │   ├── guide.py            # Native Anleitung und Tool-/Installationsbeschreibungen
 │   │   └── web/                # Bestehender Paketpfad für native Werkzeuge
 │   │       ├── page.py         # Native Werkzeugfabrik
@@ -430,7 +395,7 @@ ExTREME_TOOLBOX/
 │       ├── media_controller.py   # Gemeinsamer Hintergrundjob und Status
 │       ├── footer.py
 │       └── styles.py
-├── database/                    # Leerer Ordner, Datenbank entsteht beim Start
+├── database/                    # SQLite-Datei für Anwendungsinfrastruktur
 ├── external/                    # Nutzerimport, ffmpeg/ und libmpv/ entstehen bei Bedarf
 └── logos/                       # Fünf Originaldateien und Dancing_Queen.webp/.mp4
 ```
@@ -454,20 +419,49 @@ Der Zeichenzähler bündelt schnelle Änderungen über einen einmaligen 160-ms-T
 
 TEXT WRITER verwendet ein einziges natives QTextDocument anstelle separater Textfelder und unterlässt das wiederholte Konvertieren oder Kopieren des Gesamttexts. Ein einziges Grafikelement enthält den Text; die Ansicht zeichnet die Blattflächen ausschließlich für den jeweils sichtbaren Bereich. Die Formatleiste aktualisiert nur abweichende Zustände. Die QGraphicsScene verwendet NoIndex, die Ansicht und das Textobjekt deaktivieren den optionalen Grafikcache. Keine anwendungseigenen Berechnungs-Caches, Suchindizes oder Datenbankzugriffe. Interne Qt-Layoutstrukturen und die Undo-Historie bleiben notwendige Bestandteile eines nativen Editors. Die neuen Absatzaktionen bearbeiten nur die betroffenen Blöcke; bei der Markerzeichnung wird per nativem Hit-Test der sichtbare Bereich aufgesucht, nicht der gesamte Text in Python durchlaufen. Lineal-Ziehen zeichnet nur eine Vorschau und löst beim Loslassen eine gebündelte Absatzänderung aus. Unveränderte Mausauswahl löst keine erneute Formatleisten-Synchronisierung aus. Sehr große Dokumente, komplexe eingefügte Inhalte und die Qt-Schrift-/Layoutverarbeitung (insbesondere native Listennummerierung) können weiterhin Laufzeitkosten verursachen; eine native Messung oder projektweite Engpassfreiheit ist nicht nachgewiesen.
 
-## Versionsregeln
+## Versionshistorie
 
-- Erste Version: `0.1.0`.
-- Patch: kleine technische Anpassungen, Dokumentation, Fehlerkorrekturen.
-- Minor: größere Änderungen, neue Werkzeuge oder Funktionen (0–9).
-- Major: steigt beim Minor-Übertrag von 9 auf 0.
-- Release 1.13.0 folgt der bereits bestehenden zweistelligen Minor-Nummerierung 1.10.x–1.12.x; die historische Übertragsregel steht dazu im Widerspruch.
-- Versionsänderung nur bei einer neuen bereitgestellten Projektversion.
+| Version | Änderungen |
+| --- | --- |
+| 1.17.1 | Globaler Footer: responsiver Urheberhinweis links neben BETA_VERSION. |
+| 1.17.0 | TEXT WRITER: Absatzausrichtung, sieben Listenarten, Unterlisten, Status-Badge und interaktives Lineal. |
+| 1.16.0 | ExTREME_DJ: Symbolbuttons für JSON-Playlist-Speicherung und -Laden, Ordner PLAYLISTS, Pfadvalidierung und gebündelte Listenaktualisierung. |
+| 1.15.0 | ExTREME_DJ: animiertes Metallic-Titel-Badge, TITELINFO_ON/OFF und TITELINFO_ALL, Titel-/Interpret-Tags aus vorhandener Medienanalyse. |
+| 1.14.0 | ExTREME_DJ: unabhängige VIDEO_ON/OFF-Checkbox, stumme Dancing_Queen-Schleife und Standbild, keine Interpret-/Titelanzeige im VIDEO-Panel. |
+| 1.13.1 | TEXT WRITER: kompakte einzeilige Formatierungsleiste. |
+| 1.13.0 | TEXT WRITER als BETA_VERSION aktiviert: natives A4-Seitenlayout, 75/25-Arbeitsbereich, Systemschriftvorschau, Pixelgrößen 5–50, vier Formatierungsbuttons und IN-ARBEIT-Platzhalter; Anleitung aktualisiert. |
+| 1.12.0 | ZEICHENZÄHLER aktiviert: 40/60-Layout, Unicode-Textstatistik, vollständige Worthäufigkeitstabelle, TXT-/Word-Import, Kopieren/Leeren, Hintergrundanalyse, Anleitung aktualisiert. |
+| 1.11.0 | RECHNER: lokale und globale Zahlenformatwahl, verlustfreie HEX-/BASE64-/BINÄR-/DEZIMAL-Konvertierung, gemischte Rechenketten, vermiedene redundante Großzahlkonvertierungen und atomarer Desktop-CSV-Export. Anleitung aktualisiert. |
+| 1.10.0–1.10.5 | MP3_TRIMMER, MP4-Import/Metadaten, native Anleitung, mehrzeilige Zahlen-/Tabellenansichten, Kurzprompts, lokale Schriftwahl und überarbeitete Rechnerbedienung. |
+| 1.9.0–1.9.1 | Nativer MP4-Konverter mit Karten, Tags, Cover, Desktop-Ausgabe und responsivem Arbeitsbereich. |
+| 1.8.0 | Einheitliches natives Projektdesign der vier Werkzeuge, Bookmark-Datei-Drops, Icons und Weblinks; gezielte Performanceänderungen. |
+| 1.7.0 | Native Umstellung der vier bisherigen HTML-Werkzeuge; eingeschränkter Prüfstand. |
+| 1.6.0 | LETZ_FETZ-Bildkompressionskern mit adaptiver SSIM-Grenze 0,98 als Standard, optional strikt verlustfrei, Ordnerimport/Drag-and-drop, JPG/JPEG, Ergebnisstatistik, NumPy/OpenCV und optimierte ICO-Kodierung. |
+| 1.5.0 | ExTREME_DJ: Metallic-Playlist mit separater Nummerierung und gekürzten Dateinamen ohne horizontales Scrollen; Video-Vollbild ohne Dock-Titelleiste und Rahmen; kleineres MP3-Logo mit Interpret/Titel, Metadaten aus vorhandener Analyse und vermiedene redundante Zeilenaktualisierungen. |
+| 1.4.0 | ExTREME_DJ: professionelle Playlist mit Mehrfach-Drop, Sortierung per Maus, Entfernen/Leeren, automatischer Deck-Zuweisung und Fortsetzung mit/ohne Übergang, Statusanzeige und gezielter Zeilenaktualisierung. |
+| 1.3.0 | ExTREME_DJ: unabhängig entkoppelbare VIDEO- und PLAYLIST-Fenster, Video-Vollbild mit ESC-Rückkehr, feste vertikale Andockreihenfolge und bedarfsgesteuerte Dock-Layout-Aktualisierung. |
+| 1.2.0 | ExTREME_DJ: vergrößerte Symbolbuttons, separate gemeinsame MP4-Videoanzeige, Logo_3.webp für MP3, responsive Videogeometrie und automatische Deckwahl; WEBP als Standardzielformat. |
+| 1.1.0 | ExTREME_DJ: sechs Übergänge, 1–20 s (Standard 5 s), automatische Überblendung und NOW, Power-Deaktivierung, Wellenformkurven, Symbolbuttons, ereignisgesteuerte Mediensteuerung und reduzierte Leerlaufabfragen. |
+| 1.0.0 | ExTREME_DJ aktiviert: zwei animierte Decks, MP3/MP4-Drag-and-drop, unabhängige libmpv-Wiedergabe, fortlaufende FFmpeg-Wellenformen, Zeitachsen und ab-/andockbarer Playlist-Platzhalter. |
+| 0.8.0 | Header-Bereinigung BOOKMARK_MANAGER und TABLEVIEWER, einheitliche Bezeichnung SHORT_PROMPTS, parallele Bibliotheksprüfungen und Werkzeuginitialisierung, optimierte lokale Ressourcenlade- und Tabellenparserabläufe, entfallende doppelte JSON-/BigInt-Konvertierungen. |
+| 0.7.0 | Vier Originalwerkzeuge (BOOKMARK_MANAGER, RECHNER, SHORTPROMPTS, TABLEVIEWER) in Qt WebEngine integriert, Metallicdesign, native Exportanbindung und gezielte Performanceanpassungen. |
+| 0.6.0 | FFmpeg-Dreierimport und libmpv-2-DLL-Import mit Prüfungen, responsive Footer-Statusfelder, korrigierte Kompressions-Prozentbuttons. |
+| 0.5.0 | Thumbnails im Umbenennungsdialog, Footer-Beenden-Bestätigung, 150 × 150 px Werkzeugbuttons und animierte farbige Metallic-Badges innerhalb der Buttons. |
+| 0.4.0 | Pfeilcursor, direkt beendbare Bildprozesse mit geschützter Ausgabe, Ausgabenamen, zerstörungsfreier Zuschnitt, abgedunkelte abgewählte Karten und asynchrone Zuschnittvorschau. |
+| 0.3.0 | Responsive Bildkarten, Checkboxen, Sammelauswahl und Entfernen, animierte Optionsbuttons, sequenzielle Bildverarbeitung mit bildinterner Parallelisierung und optimierten Kompressionsprüfungen. |
+| 0.2.1 | Systemweite Bibliotheksinstallation mit Windows-UAC, erneuter Importprüfung und Reparatur defekter Installationen. |
+| 0.2.0 | Aktivierter Bild-Konverter/Kompressor, Auflösungsauswahl mit Speicherung, 60 × 60 px Hauptbuttons, responsive Oberfläche, systemweite Installation ohne venv. |
+| 0.1.0 | Initiale Qt6-Anwendung, Hauptübersicht, Fenstersteuerung, Einstellungen, Logos, Datenbankinitialisierung, Desktopverknüpfung und Windows-Starter. |
 
 ## Prüfstand / Einschränkungen
 
+**Aktueller Stand 1.17.1:** Alle 223 Python-Dateien wurden syntaktisch geprüft. Die Archivvollständigkeit und lokalen Dokumentationsverweise wurden erfolgreich kontrolliert. PySide6 fehlt in der Prüfumgebung; Windows-Rendering, reale Benutzerinteraktionen und projektweite Engpassfreiheit sind nicht nachgewiesen. Die fachlichen Berechnungen wurden nicht geändert.
+
+<details>
+<summary>Historische Prüfprotokolle (aus der gelieferten Dokumentation)</summary>
+
 **Release 1.17.0 – Prüfstand:** Alle 197 Python-Dateien syntaktisch geprüft. 382 Assertions mit im Arbeitsspeicher simulierten Qt-Dokument-, Listen- und Cursor-Schnittstellen: vier Ausrichtungen, Absatzgrenzen bei Auswahl, alle sieben Listenarten, verschachtelte Listen, Kontextmenü-Ende, Beibehalten vorheriger Einträge, Einzugsgrenzen und Doppel-Return mit und ohne Liste/Lineal. Sechs statische Strukturprüfungen: Buttonreihenfolge, Badge-Reihenfolge, Linealposition, deaktivierte Grafik-Caches/NoIndex, Einzugsaktionen und aktualisierte Anleitung. Keine Testdateien gespeichert. Native PySide6-GUI-, Zeichen-, Mausinteraktions-, Undo- und Windows-Performanceprüfungen konnten nicht ausgeführt werden: PySide6 fehlt in der Linux-Prüfumgebung; auch die Installationsversuche lieferten kein verfügbares Paket. Simulationen ersetzen keinen nativen Test. Vollständige Engpassfreiheit ist nicht nachgewiesen. Technische Recherche: [QTextCursor](https://doc.qt.io/qtforpython-6/PySide6/QtGui/QTextCursor.html), [QTextBlockFormat](https://doc.qt.io/qt-6/qtextblockformat.html), [QTextListFormat](https://doc.qt.io/qt-6/qtextlistformat.html) und [Qt-Listenrendering](https://codebrowser.dev/qt6/qtbase/src/gui/text/qtextdocumentlayout.cpp.html).
 
-**Release 1.16.1 – Prüfstand:** Die neue Konzeption wurde mit der vorhandenen Bedienungsdokumentation und der Implementierung der lokalen Playlist- und Videofenstersteuerung abgeglichen. Die Versionsangaben, die Python-Syntax der geänderten Versionskonfiguration sowie die Vollständigkeit und Integrität des Projektarchivs wurden geprüft. Abgesehen von README.md und der Versionskonstante bleiben sämtliche Projektdateien bytegleich. Keine funktionalen Änderungen, keine neuen Laufzeit- oder Performanceprüfungen; die Einschränkungen der vorherigen Version gelten weiterhin.
 
 **Release 1.16.0 – Prüfprotokoll:** Alle 195 Python-Dateien syntaktisch geprüft. JSON-Rundlauf mit Unicode-Pfaden, Duplikaten und Reihenfolge, atomarer Schreibfehler mit unveränderter Zieldatei, ungültige JSON-Strukturen und Pfade, leere Liste, teilweise bzw. vollständig fehlende Medien sowie Queue-Ersatz mit laufenden, vorgeladenen und überblendenden Decks geprüft. Die Decks und die MP3-Dateiexistenz wurden dabei simuliert; der MP4-Pfad verweist auf eine vorhandene Datei. 10.000 Einträge mit simulierter Dateiexistenz: genau 10.000 Pfadprüfungen, eine Queue-Planung, vollständige Reihenfolge. Simulierte Qt-Schnittstellen: Symbolbuttons, Klick-Verbindungen, Startordner, Dateidialogabbruch, Speichern/Laden, Fehleranzeige, gebündeltes Einfügen und Button-Zustände geprüft. Reihenfolge der Titelleisten-Buttons statisch geprüft. Keine Testskripte, temporären Testdaten oder Bytecode-Artefakte im Release. Recherche: offizielle Qt-for-Python-Dokumentation zu QFileDialog und Python-Dokumentation zu JSON und os.replace.
 
@@ -499,6 +493,8 @@ TEXT WRITER verwendet ein einziges natives QTextDocument anstelle separater Text
 Die bisherige Release-Reihe enthält statische, fachliche und simulierte Prüfungen sowie reale FFmpeg-Exporte und Langzahltests. Diese früheren Ergebnisse sind nicht mit einem nativen Windows-GUI-Test des aktuellen Releases gleichzusetzen. Die unveränderten Werkzeuge wurden nicht erneut vollständig interaktiv getestet. Keine Testdateien werden ausgeliefert. Eine vollständige Engpassfreiheit ist nicht nachgewiesen.
 
 Bei sehr langen Zahlen, sehr vielen Tabellenzeilen/-spalten oder Medien mit hoher Auflösung können Rechenzeit, Speicherbedarf und Scrollen weiterhin relevant sein. Externe Medienkomponenten und lokale Montserrat-Installation hängen von der jeweiligen Windows-Umgebung ab.
+
+</details>
 
 ## Technische Referenzen
 
@@ -578,37 +574,5 @@ Bei sehr langen Zahlen, sehr vielen Tabellenzeilen/-spalten oder Medien mit hohe
 - [Qt QPlainTextEdit](https://doc.qt.io/qtforpython-6/PySide6/QtWidgets/QPlainTextEdit.html)
 - [Microsoft – WordprocessingML-Dokumentstruktur](https://learn.microsoft.com/de-de/office/open-xml/word/structure-of-a-wordprocessingml-document)
 - [Google Docs – Dateien herunterladen](https://support.google.com/docs/answer/49114)
-
-## Versionshistorie
-
-| Version | Änderungen |
-| --- | --- |
-| 1.17.0 | TEXT WRITER: Absatzausrichtung, sieben Listenarten, Unterlisten, Status-Badge und interaktives Lineal. |
-| 1.16.1 | ExTREME_DJ: dauerhafte Dokumentation der Konzeption und Entwicklungsphilosophie; keine funktionalen Änderungen. |
-| 1.16.0 | ExTREME_DJ: Symbolbuttons für JSON-Playlist-Speicherung und -Laden, Ordner PLAYLISTS, Pfadvalidierung und gebündelte Listenaktualisierung. |
-| 1.15.0 | ExTREME_DJ: animiertes Metallic-Titel-Badge, TITELINFO_ON/OFF und TITELINFO_ALL, Titel-/Interpret-Tags aus vorhandener Medienanalyse. |
-| 1.14.0 | ExTREME_DJ: unabhängige VIDEO_ON/OFF-Checkbox, stumme Dancing_Queen-Schleife und Standbild, keine Interpret-/Titelanzeige im VIDEO-Panel. |
-| 1.13.1 | TEXT WRITER: kompakte einzeilige Formatierungsleiste. |
-| 1.13.0 | TEXT WRITER als BETA_VERSION aktiviert: natives A4-Seitenlayout, 75/25-Arbeitsbereich, Systemschriftvorschau, Pixelgrößen 5–50, vier Formatierungsbuttons und IN-ARBEIT-Platzhalter; Anleitung und README aktualisiert. |
-| 1.12.0 | ZEICHENZÄHLER aktiviert: 40/60-Layout, Unicode-Textstatistik, vollständige Worthäufigkeitstabelle, TXT-/Word-Import, Kopieren/Leeren, Hintergrundanalyse, Anleitung und README aktualisiert. |
-| 1.11.0 | RECHNER: lokale und globale Zahlenformatwahl, verlustfreie HEX-/BASE64-/BINÄR-/DEZIMAL-Konvertierung, gemischte Rechenketten, vermiedene redundante Großzahlkonvertierungen und atomarer Desktop-CSV-Export. Anleitung und README aktualisiert. |
-| 1.10.0–1.10.5 | Konsolidierte [Aktualisierungsübersicht](#aktualisierungsübersicht): MP3_TRIMMER, MP4-Import/Metadaten, native Anleitung, mehrzeilige Zahlen-/Tabellenansichten, Kurzprompts, lokale Schriftwahl und überarbeitete Rechnerbedienung sowie README. |
-| 1.9.0–1.9.1 | Nativer MP4-Konverter mit Karten, Tags, Cover, Desktop-Ausgabe und responsivem Arbeitsbereich. |
-| 1.8.0 | Einheitliches natives Projektdesign der vier Werkzeuge, Bookmark-Datei-Drops, Icons und Weblinks; gezielte Performanceänderungen. |
-| 1.7.0 | Native Umstellung der vier bisherigen HTML-Werkzeuge; eingeschränkter Prüfstand. |
-| 1.6.0 | LETZ_FETZ-Bildkompressionskern mit adaptiver SSIM-Grenze 0,98 als Standard, optional strikt verlustfrei, Ordnerimport/Drag-and-drop, JPG/JPEG, Ergebnisstatistik, NumPy/OpenCV und optimierte ICO-Kodierung. |
-| 1.5.0 | ExTREME_DJ: Metallic-Playlist mit separater Nummerierung und gekürzten Dateinamen ohne horizontales Scrollen; Video-Vollbild ohne Dock-Titelleiste und Rahmen; kleineres MP3-Logo mit Interpret/Titel, Metadaten aus vorhandener Analyse und vermiedene redundante Zeilenaktualisierungen. |
-| 1.4.0 | ExTREME_DJ: professionelle Playlist mit Mehrfach-Drop, Sortierung per Maus, Entfernen/Leeren, automatischer Deck-Zuweisung und Fortsetzung mit/ohne Übergang, Statusanzeige und gezielter Zeilenaktualisierung. |
-| 1.3.0 | ExTREME_DJ: unabhängig entkoppelbare VIDEO- und PLAYLIST-Fenster, Video-Vollbild mit ESC-Rückkehr, feste vertikale Andockreihenfolge und bedarfsgesteuerte Dock-Layout-Aktualisierung. |
-| 1.2.0 | ExTREME_DJ: vergrößerte Symbolbuttons, separate gemeinsame MP4-Videoanzeige, Logo_3.webp für MP3, responsive Videogeometrie und automatische Deckwahl; WEBP als Standardzielformat. |
-| 1.1.0 | ExTREME_DJ: sechs Übergänge, 1–20 s (Standard 5 s), automatische Überblendung und NOW, Power-Deaktivierung, Wellenformkurven, Symbolbuttons, ereignisgesteuerte Mediensteuerung und reduzierte Leerlaufabfragen. |
-| 1.0.0 | ExTREME_DJ aktiviert: zwei animierte Decks, MP3/MP4-Drag-and-drop, unabhängige libmpv-Wiedergabe, fortlaufende FFmpeg-Wellenformen, Zeitachsen und ab-/andockbarer Playlist-Platzhalter. |
-| 0.8.0 | Header-Bereinigung BOOKMARK_MANAGER und TABLEVIEWER, einheitliche Bezeichnung SHORT_PROMPTS, parallele Bibliotheksprüfungen und Werkzeuginitialisierung, optimierte lokale Ressourcenlade- und Tabellenparserabläufe, entfallende doppelte JSON-/BigInt-Konvertierungen. |
-| 0.7.0 | Vier Originalwerkzeuge (BOOKMARK_MANAGER, RECHNER, SHORTPROMPTS, TABLEVIEWER) in Qt WebEngine integriert, Metallicdesign, vollständige Installations- und Architekturdokumentation, native Exportanbindung und gezielte Performanceanpassungen. |
-| 0.6.0 | FFmpeg-Dreierimport und libmpv-2-DLL-Import mit Prüfungen, responsive Footer-Statusfelder, korrigierte Kompressions-Prozentbuttons. |
-| 0.5.0 | Thumbnails im Umbenennungsdialog, Footer-Beenden-Bestätigung, 150 × 150 px Werkzeugbuttons und animierte farbige Metallic-Badges innerhalb der Buttons. |
-| 0.4.0 | Pfeilcursor, direkt beendbare Bildprozesse mit geschützter Ausgabe, Ausgabenamen, zerstörungsfreier Zuschnitt, abgedunkelte abgewählte Karten und asynchrone Zuschnittvorschau. |
-| 0.3.0 | Responsive Bildkarten, Checkboxen, Sammelauswahl und Entfernen, animierte Optionsbuttons, sequenzielle Bildverarbeitung mit bildinterner Parallelisierung und optimierten Kompressionsprüfungen. |
-| 0.2.1 | Systemweite Bibliotheksinstallation mit Windows-UAC, erneuter Importprüfung und Reparatur defekter Installationen. |
-| 0.2.0 | Aktivierter Bild-Konverter/Kompressor, Auflösungsauswahl mit Speicherung, 60 × 60 px Hauptbuttons, responsive Oberfläche, systemweite Installation ohne venv. |
-| 0.1.0 | Initiale Qt6-Anwendung, Hauptübersicht, Fenstersteuerung, Einstellungen, Logos, Datenbankinitialisierung, Desktopverknüpfung und Windows-Starter. |
+- [Qt – Layout Management](https://doc.qt.io/qt-6/layout.html)
+- [Qt for Python – Installation](https://doc.qt.io/qtforpython-6/quickstart.html)

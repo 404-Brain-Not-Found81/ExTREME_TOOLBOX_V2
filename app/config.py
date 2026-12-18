@@ -1,7 +1,7 @@
 from pathlib import Path
 
 NAME = "ExTREME_TOOLBOX"
-VERSION = "1.17.0"
+VERSION = "1.17.1"
 ROOT = Path(__file__).resolve().parent.parent
 LOGOS = ROOT / "logos"
 DATABASE = ROOT / "database" / "extremetoolboxdatabase"
